@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold text-pink-500 mb-4">Reserve a Table</h2>
+<form method="POST" action="/reserve" class="space-y-4">
+  <input type="date" name="date" class="w-full border border-sky-300 p-2 rounded">
+  <input type="time" name="time" class="w-full border border-sky-300 p-2 rounded">
+  <button type="submit"
+          class="w-full bg-sky-500 hover:bg-sky-600 text-white py-2 rounded">Reserve</button>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Place an Order</h2>
+
+    <form method="POST" action="{{ url_for('create_order_route') }}">
+        <div class="mb-3">
+            <label for="item_id" class="form-label">Select Menu Item</label>
+            <select name="item_id" id="item_id" class="form-select" required>
+                <option value="">-- Select an item --</option>
+                {% for item in menu %}
+                    <option value="{{ item.ID }}">{{ item.Item }} - ${{ item.Price }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" name="quantity" id="quantity" class="form-control" min="1" value="1" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Place Order</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold text-pink-500 mb-6">Admin Dashboard 👑</h2>
+
+<a href="/admin/add_user" class="bg-sky-500 text-white px-4 py-2 rounded shadow hover:bg-sky-600">+ Add User</a>
+
+<table class="w-full mt-6 border-collapse">
+  <thead>
+    <tr class="bg-pink-500 text-white">
+      <th class="p-2">User ID</th>
+      <th class="p-2">Username</th>
+      <th class="p-2">Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr class="odd:bg-white even:bg-pink-50">
+      <td class="p-2">{{ user.UserID }}</td>
+      <td class="p-2">{{ user.Username }}</td>
+      <td class="p-2">{{ user.Email }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

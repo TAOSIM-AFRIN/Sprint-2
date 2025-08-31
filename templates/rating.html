@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold text-sky-500 mb-4">Rate Menu Item</h2>
+<form method="POST" action="/rate" class="space-y-4">
+  <select name="item_id" class="w-full border border-pink-300 p-2 rounded">
+    {% for item in menu %}
+      <option value="{{ item.ID }}">{{ item.Item }}</option>
+    {% endfor %}
+  </select>
+  <input type="number" name="point" min="1" max="5" placeholder="Rating (1-5)"
+         class="w-full border border-pink-300 rounded p-2">
+  <textarea name="comment" rows="3" placeholder="Write a comment..."
+            class="w-full border border-pink-300 rounded p-2"></textarea>
+  <button type="submit"
+          class="w-full bg-pink-500 hover:bg-pink-600 text-white py-2 rounded">Submit Rating</button>
+</form>
+{% endblock %}

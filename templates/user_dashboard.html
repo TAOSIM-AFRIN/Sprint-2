@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold text-sky-600 mb-6">Welcome, {{ username }} 🎉</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <a href="/order" class="bg-pink-500 text-white p-6 rounded-lg shadow hover:bg-pink-600">Place Order</a>
+  <a href="/feedback" class="bg-sky-500 text-white p-6 rounded-lg shadow hover:bg-sky-600">Give Feedback</a>
+  <a href="/reserve" class="bg-pink-500 text-white p-6 rounded-lg shadow hover:bg-pink-600">Make Reservation</a>
+  <a href="/rate" class="bg-sky-500 text-white p-6 rounded-lg shadow hover:bg-sky-600">Rate Menu Item</a>
+  
+
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white shadow-lg rounded-lg p-6 mt-8">
+  <h2 class="text-2xl font-bold text-center text-sky-500 mb-4">Contact</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="p-3 mb-3 rounded-lg {% if category == 'success' %} bg-green-200 text-green-800 {% else %} bg-red-200 text-red-800 {% endif %}">
+          {{ msg }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('contact') }}">
+    <div class="mb-4">
+      <label class="block text-gray-700">Name</label>
+      <input type="text" name="name" required class="w-full border rounded-lg p-2">
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-gray-700">Email</label>
+      <input type="email" name="email" required class="w-full border rounded-lg p-2">
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-gray-700">Message</label>
+      <textarea name="message" rows="4" required class="w-full border rounded-lg p-2"></textarea>
+    </div>
+
+    <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-lg">
+      Send Message
+    </button>
+  </form>
+</div>
+{% endblock %}

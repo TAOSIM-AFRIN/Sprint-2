@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white shadow-lg rounded-lg p-6">
+  <h2 class="text-2xl font-bold text-center text-sky-500 mb-4">Add User</h2>
+  <form method="POST" action="/admin/add_user" class="space-y-4">
+    <input type="text" name="username" placeholder="Username"
+           class="w-full border border-pink-300 rounded p-2">
+    <input type="email" name="email" placeholder="Email"
+           class="w-full border border-pink-300 rounded p-2">
+    <input type="password" name="password" placeholder="Password"
+           class="w-full border border-pink-300 rounded p-2">
+    <button type="submit"
+            class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 rounded">Add User</button>
+  </form>
+</div>
+{% endblock %}

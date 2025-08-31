@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuisine Oasis - {% block title %}{% endblock %}</title>
+    <!-- Use Tailwind CSS for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-gray-100">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg p-4 flex items-center justify-between sticky top-0 z-50">
+        <!-- Logo/Brand Section -->
+        <div class="flex items-center space-x-2">
+            <svg class="h-8 w-8 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 2.5a.5.5 0 01.5.5v5h5a.5.5 0 010 1h-5v5a.5.5 0 01-1 0v-5h-5a.5.5 0 010-1h5v-5a.5.5 0 01.5-.5z" clip-rule="evenodd" fill-rule="evenodd"/>
+            </svg>
+            <a href="/" class="text-2xl font-bold text-gray-800 hover:text-blue-500">
+                Cuisine Oasis
+            </a>
+
+        </div>
+
+        <!-- Conditional Login/Register/Profile Buttons -->
+        
+        <div class="space-x-4">
+            {% if logged_in %}
+            <a href="/user_dashboard" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Profile</a>
+            <a href="/logout" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Logout</a>
+            {% else %}
+            <a href="/login" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Login</a>
+            <a href="/register" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main Content Block -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-4 mt-auto">
+        <p>&copy; 2024 Cuisine Oasis. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
